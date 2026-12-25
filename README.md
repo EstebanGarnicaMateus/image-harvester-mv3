@@ -1,11 +1,15 @@
 # Image Harvester (Chrome / Brave Manifest V3 Extension)
 
-A lightweight **Chromium Manifest V3 browser extension** that scans the active webpage, extracts high-resolution image assets (`<img>`, `srcset` highest-resolution candidates, and CSS `background-image` URLs), and batch-downloads them into a single folder.
+A lightweight **Chromium Manifest V3 browser extension** that scans the active webpage, extracts high-resolution image assets (`<img>`, highest-resolution `srcset` candidates, lazy-loaded attributes, CSS `background-image` URLs, and Shadow DOM nodes), and downloads them locally in batches.
 
-## Key Features
-- **Manifest V3 Architecture:** Clean separation between `content.js` (DOM/CSS extraction), `background.js` (download orchestration service worker), and `popup.html` / `popup.js` (user controls).
-- **Smart Resolution Extraction:** Parses `srcset` descriptors to pick the largest available original image URL instead of low-res thumbnails.
-- **Batch Downloading:** Deduplicates URLs and saves results cleanly inside a single Downloads subfolder.
+## Components
+
+| File | Role |
+| :--- | :--- |
+| `manifest.json` | Manifest V3 declaration and permissions (`activeTab`, `scripting`, `downloads`, `storage`) |
+| `content.js` | DOM, `srcset`, lazy-loading, CSS background, and Shadow DOM image scanner |
+| `background.js` | Service worker coordinating deduplication and batch downloads |
+| `popup.html` / `popup.js` | User interface for reviewing and triggering downloads |
 
 ## Tech Stack
 - JavaScript (ES6+), HTML5, CSS3, Chrome Extensions API (**Manifest V3**)
@@ -16,5 +20,5 @@ A lightweight **Chromium Manifest V3 browser extension** that scans the active w
 3. Click **Load unpacked** and select this repository folder.
 
 ## Author
-**Esteban Garnica Mateus** — Physicist | Process Automation Specialist & Data Analyst  
-[LinkedIn](https://www.linkedin.com/in/esteban-garnica-mateus/) · [GitHub](https://github.com/EstebanGarnicaMateus)
+**Esteban Garnica Mateus** — Physicist · Junior Data Analyst & Process Automation  
+[Portfolio](https://estebangarnicamateus.github.io/) · [LinkedIn](https://www.linkedin.com/in/esteban-garnica-mateus/) · [GitHub](https://github.com/EstebanGarnicaMateus)
