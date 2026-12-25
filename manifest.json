@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Image Harvester",
+  "version": "1.0.0",
+  "description": "Escanea la página actual (incluyendo srcset, lazy-loading, CSS background-image y Shadow DOM) y descarga todas las imágenes en una carpeta o archivo ZIP de forma 100% local.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Image Harvester",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
